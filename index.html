@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="官方消息与公告发布平台，及时查看最新通知、维护公告与更新动态。">
+  <title>消息公告中心</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">公</span>
+        <div>
+          <h1 class="site-title">消息公告中心</h1>
+          <p class="site-subtitle">最新通知、系统维护与重要事项集中发布</p>
+        </div>
+      </div>
+      <div class="header-meta" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="last-updated">正在加载最新公告…</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content">
+    <section class="toolbar" aria-label="公告筛选与搜索">
+      <div class="category-tabs" role="tablist" aria-label="公告分类" id="category-tabs">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-category="all">全部</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="重要通知">重要通知</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="系统维护">系统维护</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="更新动态">更新动态</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="活动公告">活动公告</button>
+      </div>
+
+      <form class="search-form" id="search-form" role="search">
+        <label for="search-input" class="visually-hidden">搜索公告标题或内容</label>
+        <input
+          id="search-input"
+          class="search-input"
+          type="search"
+          name="q"
+          placeholder="搜索公告关键词…"
+          autocomplete="off"
+        >
+        <button type="submit" class="search-btn">搜索</button>
+      </form>
+    </section>
+
+    <div id="notice-banner" class="notice-banner" hidden></div>
+
+    <section aria-label="公告列表">
+      <div class="list-summary" id="list-summary" aria-live="polite"></div>
+      <div id="announcement-list" class="announcement-list"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <p class="empty-title">暂无匹配的公告消息</p>
+        <p class="empty-desc">可以尝试切换分类或清除搜索关键词。</p>
+        <button type="button" class="btn-secondary" id="reset-filter-btn">查看全部公告</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© <span id="current-year">2026</span> 消息公告中心 · 保留所有权利</p>
+      <p class="footer-icp">
+        <!-- 部署到国内服务器并完成备案后，请替换下方备案号与链接 -->
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备XXXXXXXX号-1</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- 公告详情弹窗：原生 dialog + closedby="any" 支持点击遮罩关闭（含 Safari 降级脚本） -->
+  <dialog id="detail-dialog" class="detail-dialog" closedby="any" aria-labelledby="dialog-title">
+    <article class="dialog-card">
+      <header class="dialog-header">
+        <div class="dialog-meta">
+          <span id="dialog-category" class="tag"></span>
+          <span id="dialog-pinned" class="tag tag-pinned" hidden>置顶</span>
+          <time id="dialog-date" class="meta-date"></time>
+        </div>
+        <button type="button" class="dialog-close" id="dialog-close-btn" aria-label="关闭公告详情">✕</button>
+      </header>
+
+      <h2 id="dialog-title" class="dialog-title"></h2>
+      <p id="dialog-author" class="dialog-author"></p>
+
+      <div id="dialog-body" class="dialog-body"></div>
+
+      <footer class="dialog-footer">
+        <button type="button" class="btn-secondary" id="copy-link-btn">复制公告链接</button>
+        <form method="dialog">
+          <button type="submit" class="btn-primary">我知道了</button>
+        </form>
+      </footer>
+    </article>
+  </dialog>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
